@@ -1,0 +1,51 @@
+// SEO check on the prerendered output: run `npx next build && node scripts/check-seo.mjs`. Exits 1 on any failure.
+import { readFileSync } from 'node:fs'
+import { PAGES } from '../src/data/pages.js'
+
+const OUT = new URL('../.next/server/app/', import.meta.url)
+const SITE = 'https://cartas-tarot.com'
+const read = (file) => readFileSync(new URL(file, OUT), 'utf8')
+
+const errors = []
+const fail = (where, msg) => errors.push(`${where}: ${msg}`)
+const count = (html, regex) => (html.match(regex) || []).length
+const meta = (html, attr, name) => html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`))?.[1]
+
+const routes = [['/', 'index.html'], ...Object.keys(PAGES).map((slug) => [`/${slug}`, `${slug}.html`])]
+
+for (const [path, file] of routes) {
+  const html = read(file)
+  if (count(html, /<h1[\s>]/g) !== 1) fail(path, `${count(html, /<h1[\s>]/g)} <h1> (need 1)`)
+  if (!/<title>[^<]{10,60}<\/title>/.test(html)) fail(path, 'title missing or over 60 chars')
+  if (!meta(html, 'name', 'description')) fail(path, 'meta description missing')
+  const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1]
+  const expected = path === '/' ? SITE : `${SITE}${path}`
+  if (canonical !== expected) fail(path, `canonical ${canonical} (expected ${expected})`)
+  for (const name of ['og:title', 'og:description', 'og:url', 'og:image', 'og:locale', 'og:site_name']) {
+    if (!meta(html, 'property', name)) fail(path, `${name} missing`)
+  }
+  if (meta(html, 'name', 'twitter:card') !== 'summary_large_image') fail(path, 'twitter:card missing')
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  if (!blocks.length) fail(path, 'no JSON-LD')
+  for (const [, json] of blocks) {
+    try {
+      const types = [JSON.parse(json)].flat().map((item) => item['@type'])
+      if (!types.includes('FAQPage')) fail(path, `JSON-LD without FAQPage (${types.join(', ')})`)
+    } catch {
+      fail(path, 'JSON-LD does not parse')
+    }
+  }
+}
+
+const sitemap = read('sitemap.xml.body')
+for (const [path] of routes) {
+  const url = path === '/' ? SITE : `${SITE}${path}`
+  if (!sitemap.includes(`<loc>${url}</loc>`)) fail('sitemap', `missing ${url}`)
+}
+if (!read('robots.txt.body').includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots', 'no sitemap line')
+
+if (errors.length) {
+  console.error(errors.join('\n'))
+  process.exit(1)
+}
+console.log(`SEO OK: ${routes.length} pages, sitemap and robots`)

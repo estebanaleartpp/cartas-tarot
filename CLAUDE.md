@@ -11,6 +11,7 @@ The site never charges, intermediates or shows prices. Market test: count WhatsA
 - Ask Esteban before generating any content (page copy, FAQs, prompts): show what and wait for the OK.
 - No database for now. If needed, only propose SQL.
 - Env vars only in `.env.local`; tell Esteban the name and Vercel environments, never load them.
+- PUBLIC REPO: never commit keys, tokens, `.env*`, personal emails or local paths. Scan before every commit.
 - Don't install dependencies without asking.
 - Copy: neutral Spanish with tú, no voseo, no argentinismos, no em dash. Never copy text from TiradaCruz.
 - Jermar reads only tarot with tarot cards: no Spanish deck, numerology, oracle or products.
@@ -31,4 +32,5 @@ The site never charges, intermediates or shows prices. Market test: count WhatsA
 ## Current status
 - Stage 1 done: home ported from the cartas-tarot.html design (Downloads) with the real WebP decks; free reading (1/3/5 cards, tarot and Spanish deck), Jermar + ChatGPT band, footer with sister site and "Potenciado por".
 - Stage 2 done: 4 pages (lectura-de-tarot-online, tarot-del-amor, tarot-del-trabajo, tarot-si-o-no), Jermar profile, yes/no reading. Copy written locally, checked by `node scripts/check-copy.mjs`.
-- Next: stage 3 legal (aviso legal, RGPD, cookies with consent) + analytics; stage 4 technical SEO. Broker ads live only on tiradadecartas.com.ar.
+- Stage 4 done: metadata + OG/Twitter (pageMetadata), share image, icons, manifest, sitemap and robots from data, JSON-LD (WebSite, FAQPage, BreadcrumbList, Service). Check: `npx next build && node scripts/check-seo.mjs`.
+- Next: stage 3 (legal, cookies with consent, analytics) after the first deploy. Broker ads live only on tiradadecartas.com.ar.

@@ -1,10 +1,13 @@
 import { notFound } from 'next/navigation'
 import JermarProfile from '@/components/JermarProfile'
+import JsonLd from '@/components/JsonLd'
 import Faq from '@/components/home/Faq'
 import PromoBand from '@/components/home/PromoBand'
 import Reading from '@/components/reading/Reading'
 import YesNoReading from '@/components/reading/YesNoReading'
 import { PAGES } from '@/data/pages'
+import { pageMetadata } from '@/lib/metadata'
+import { breadcrumb, faqPage, jermarService } from '@/lib/structured-data'
 
 export const dynamicParams = false
 
@@ -14,12 +17,14 @@ export async function generateMetadata({ params }) {
   const { slug } = await params
   const page = PAGES[slug]
   if (!page) return {}
-  return {
-    title: { absolute: page.title },
-    description: page.description,
-    alternates: { canonical: `/${slug}` },
-  }
+  return pageMetadata({ title: page.title, description: page.description, path: `/${slug}` })
 }
+
+const structuredData = (slug, page) => [
+  breadcrumb([['Inicio', '/'], [page.h1, `/${slug}`]]),
+  faqPage(page.faqs),
+  ...(page.profile ? [jermarService(`/${slug}`)] : []),
+]
 
 function Tool({ page }) {
   if (page.tool === 'yes-no') return <YesNoReading />
@@ -34,6 +39,7 @@ export default async function TopicPage({ params }) {
 
   return (
     <main>
+      <JsonLd data={structuredData(slug, page)} />
       <section className="page-hero">
         <div className="wrap">
           <nav className="breadcrumb" aria-label="Ruta de navegación">
