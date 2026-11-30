@@ -1,9 +1,9 @@
 // SEO check on the prerendered output: run `npx next build && node scripts/check-seo.mjs`. Exits 1 on any failure.
 import { readFileSync } from 'node:fs'
 import { PAGES } from '../src/data/pages.js'
+import { SITE_URL as SITE } from '../src/lib/site.js'
 
 const OUT = new URL('../.next/server/app/', import.meta.url)
-const SITE = 'https://cartas-tarot.com'
 const read = (file) => readFileSync(new URL(file, OUT), 'utf8')
 
 const errors = []
