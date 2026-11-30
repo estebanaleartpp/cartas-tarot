@@ -24,6 +24,16 @@ export const SISTER_SITE = {
   url: 'https://tiradadecartas.com.ar/?utm_source=cartas-tarot&utm_medium=referral&utm_campaign=footer',
 }
 
+// Google Tag Manager container (public ID, it ships in the page). Loads only after the visitor accepts.
+export const GTM_ID = 'GTM-KBLWPLDS'
+
+export const CONSENT_COPY = {
+  title: 'Cookies y medición.',
+  text: 'Usamos almacenamiento propio para recordar tu elección y, solo si aceptas, Google Analytics para saber qué páginas se visitan y qué botones se usan. Puedes cambiar tu decisión cuando quieras desde el pie de página.',
+  accept: 'Aceptar',
+  reject: 'Rechazar',
+}
+
 export const POWERED_BY = [
   { name: 'PairProgramming', url: 'https://www.pairprogramming.com.ar' },
   { name: 'SEO Programático', url: 'https://seo-programatico.com' },

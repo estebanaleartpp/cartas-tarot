@@ -1,3 +1,5 @@
+import Analytics from '@/components/consent/Analytics'
+import ConsentBanner from '@/components/consent/ConsentBanner'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import IconSprite from '@/components/icons/IconSprite'
@@ -27,6 +29,8 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <Footer />
+        <ConsentBanner />
+        <Analytics />
       </body>
     </html>
   )

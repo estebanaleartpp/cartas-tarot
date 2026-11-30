@@ -209,6 +209,57 @@
   .promo h3 { font-size: 26px; }
 }
 
+/* Cookie notice: a bar at the bottom, never a wall; same weight for both buttons */
+.consent {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  max-width: 760px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px #21192c40;
+}
+
+.consent p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.consent strong {
+  color: var(--ink);
+}
+
+.consent-actions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.consent-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 11px;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 740px) {
+  .consent { flex-direction: column; align-items: stretch; gap: 12px; left: 10px; right: 10px; bottom: 10px; }
+  .consent-actions .btn { flex: 1; }
+}
+
 /* Topic pages: same night sky as the home hero, with the intro as the first read */
 .page-hero {
   background: radial-gradient(ellipse at 75% 40%, #4c334f 0%, #30223e 32%, #21192c 72%);

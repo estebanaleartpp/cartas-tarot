@@ -3,7 +3,7 @@ import { JERMAR_PROFILE } from '../src/data/jermar.js'
 import { majors } from '../src/data/cards.js'
 import { PAGES } from '../src/data/pages.js'
 import { YES_NO } from '../src/data/yes-no.js'
-import { PAID_NOTICE } from '../src/lib/site.js'
+import { CONSENT_COPY, PAID_NOTICE } from '../src/lib/site.js'
 
 // Whole-word match that also works with accented letters (\b treats "é" as a word boundary)
 const word = (alternatives) => new RegExp(`(?<!\\p{L})(${alternatives})(?!\\p{L})`, 'iu')
@@ -32,7 +32,7 @@ const words = (text) => text.trim().split(/\s+/).length
 const strings = (value, path) =>
   typeof value === 'string' ? [[path, value]] : value && typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => strings(v, `${path}.${k}`)) : []
 
-for (const [path, text] of strings({ PAGES, JERMAR_PROFILE, YES_NO, PAID_NOTICE }, 'copy')) {
+for (const [path, text] of strings({ PAGES, JERMAR_PROFILE, YES_NO, PAID_NOTICE, CONSENT_COPY }, 'copy')) {
   for (const [name, regex] of RULES) if (regex.test(text)) fail(path, `${name}: "${text.match(regex)[0]}"`)
 }
 

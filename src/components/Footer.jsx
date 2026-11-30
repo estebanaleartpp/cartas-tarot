@@ -1,4 +1,5 @@
 import ChatGPTButton from '@/components/ChatGPTButton'
+import ConsentButton from '@/components/consent/ConsentButton'
 import Icon from '@/components/icons/Icon'
 import { POWERED_BY, SISTER_SITE } from '@/lib/site'
 
@@ -33,6 +34,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} cartas-tarot.com</span>
           <span>Lecturas simbólicas para reflexión y entretenimiento. No sustituyen asesoramiento profesional.</span>
+          <ConsentButton />
         </div>
         <p className="footer-powered">
           Potenciado por{' '}
