@@ -1,7 +1,7 @@
 // Single source for the domain, Jermar's contact, the paid-service notice and the outbound links.
 // Readings are a paid service Jermar agrees directly with each person; the site never charges or shows prices.
 
-export const SITE_URL = 'https://www.cartas-tarot.com'
+export const SITE_URL = 'https://cartas-tarot.com'
 export const SITE_NAME = 'Cartas Tarot'
 
 const JERMAR_WHATSAPP = '5493416040882'
