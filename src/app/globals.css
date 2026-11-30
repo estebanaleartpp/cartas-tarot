@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "./design.css";
+
+/* Real WebP cards instead of the design's drawn SVGs */
+.hero-card {
+  height: auto;
+}
+
+.hero-card img,
+.card-btn img,
+.library-item .art img,
+.spanish-art .mini img,
+.modal-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.card-btn {
+  aspect-ratio: auto;
+}
+
+.card-btn img {
+  border-radius: 6px;
+}
+
+.library-item .art img {
+  max-width: 132px;
+  filter: drop-shadow(0 6px 6px #52423e25);
+}
+
+/* WhatsApp CTA to Jermar: green so it reads as WhatsApp at a glance */
+.btn-wa {
+  background: #25d366;
+  color: #062b14;
+}
+
+.btn-wa:hover {
+  background: #1fbe5b;
+}
+
+.header-wa {
+  padding: 10px 16px;
+}
+
+.wa-short {
+  display: none;
+}
+
+@media (max-width: 1140px) {
+  .wa-long { display: none; }
+  .wa-short { display: inline; }
+}
+
+@media (max-width: 740px) {
+  .header-inner { gap: 10px; }
+  .header .btn.header-wa {
+    display: inline-flex;
+    padding: 8px 12px;
+    margin-left: auto;
+  }
+}
+
+/* Logo + Jermar + menu must fit a 360px phone: drop the tagline under the logo in the header only */
+@media (max-width: 440px) {
+  .header .brand-name small { display: none; }
+}
+
+/* Jermar + ChatGPT band, right after the reading */
+.promo-section {
+  padding: 0 0 74px;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.promo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  padding: 28px;
+}
+
+.promo h3 {
+  font-size: 30px;
+}
+
+.promo p {
+  color: var(--muted);
+}
+
+.promo.dark {
+  background: radial-gradient(ellipse at 75% 30%, #4c334f, #21192c 75%);
+  border-color: #3a2a44;
+  color: #f8f1e5;
+}
+
+.promo.dark .eyebrow {
+  color: var(--gold);
+}
+
+.promo.dark p:not(.notice) {
+  color: #ded0df;
+}
+
+.promo-phone {
+  font-size: 13px;
+  color: #c9b9ce;
+}
+
+.chatgpt-icon {
+  border-radius: 5px;
+}
+
+/* Paid-service notice next to every contact with Jermar */
+.notice {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  background: #fcf9f2;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 11px;
+}
+
+.notice strong {
+  color: var(--wine);
+}
+
+.promo.dark .notice {
+  background: #ffffff10;
+  border-color: #ffffff25;
+  color: #d9cadb;
+}
+
+.promo.dark .notice strong {
+  color: var(--gold);
+}
+
+.result-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.result-cta p {
+  font-size: 14px;
+  max-width: 560px;
+}
+
+.result-notice {
+  margin-top: 12px;
+}
+
+.faq-section {
+  padding-top: 0;
+}
+
+/* Footer extras: ChatGPT app, sister site and "Potenciado por" (beat the design's .footer a:not(.brand)) */
+.footer a.footer-chatgpt {
+  display: inline-flex;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.footer .footer-sister,
+.footer .footer-powered {
+  max-width: none;
+  font-size: 13px;
+  color: #c6b6c8;
+}
+
+.footer .footer-sister {
+  margin: 0 0 18px;
+}
+
+.footer .footer-powered {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.footer .footer-sister a,
+.footer .footer-powered a {
+  display: inline;
+  margin: 0;
+  color: var(--gold);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 740px) {
+  .promo-section { padding-bottom: 45px; }
+  .promo-grid { grid-template-columns: 1fr; }
+  .promo { padding: 20px; }
+  .promo h3 { font-size: 26px; }
+}
