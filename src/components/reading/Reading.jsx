@@ -71,11 +71,16 @@ const descriptionFor = (stage, complete, daily) => {
 const actionFor = (stage, complete, shuffling) =>
   shuffling ? 'Mezclando…' : stage === 0 ? '✦ Mezclar las cartas' : stage === 1 ? 'Cortar el mazo ✂' : complete ? '✦ Hacer otra tirada' : 'Revelar todas las cartas'
 
-export default function Reading() {
-  const [count, setCount] = useState(3)
-  const [deck, setDeck] = useState('major')
+// initial: preset for topic pages ({ deck, count, question }); title/subtitle: the section heading
+export default function Reading({
+  initial = {},
+  title = 'Elige tu tirada de tarot',
+  subtitle = 'No necesitas saber leer las cartas. Elige una tirada, mezcla el mazo y descubre cada símbolo.',
+}) {
+  const [count, setCount] = useState(initial.count ?? 3)
+  const [deck, setDeck] = useState(initial.deck ?? 'major')
   const [daily, setDaily] = useState(false)
-  const [question, setQuestion] = useState('')
+  const [question, setQuestion] = useState(initial.question ?? '')
   const [stage, setStage] = useState(0)
   const [drawn, setDrawn] = useState([])
   const [revealed, setRevealed] = useState([])
@@ -156,10 +161,10 @@ export default function Reading() {
         <div className="section-head">
           <div>
             <span className="eyebrow">Tu espacio de reflexión</span>
-            <h2>Elige tu tirada de tarot</h2>
-            <p>No necesitas saber leer las cartas. Elige una tirada, mezcla el mazo y descubre cada símbolo.</p>
+            <h2>{title}</h2>
+            <p>{subtitle}</p>
           </div>
-          <a className="text-link" href="#guias">¿Cómo funciona el tarot? <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="/#guias">¿Cómo funciona el tarot? <span aria-hidden="true">↗</span></a>
         </div>
 
         <div className="reading-grid">

@@ -5,7 +5,7 @@ export const SITE_URL = 'https://cartas-tarot.com'
 export const SITE_NAME = 'Cartas Tarot'
 
 const JERMAR_WHATSAPP = '5493416040882'
-const DEFAULT_MESSAGE = 'Hola Jermar! Te escribo desde cartas-tarot.com. Quiero consultar precio y turno para una lectura de tarot.'
+const DEFAULT_MESSAGE = 'Hola Jermar! Te escribo desde cartas-tarot.com. Quiero consultar precio y horario para una lectura de tarot.'
 
 export const JERMAR = { name: 'Jermar', whatsappDisplay: '+54 9 341 604-0882' }
 
@@ -14,7 +14,7 @@ export const whatsappUrl = (message = DEFAULT_MESSAGE) =>
 
 export const PAID_NOTICE = {
   label: 'Servicio de pago.',
-  text: 'El precio, la forma de pago y el turno se acuerdan directamente con Jermar. Este sitio no cobra ni intermedia pagos.',
+  text: 'El precio, la forma de pago y el horario se acuerdan directamente con Jermar. Este sitio no cobra ni intermedia pagos.',
 }
 
 export const CHATGPT_APP_URL = 'https://chatgpt.com/plugins/plugin_asdk_app_6aae98d6eb4c819184f316e096e24ade'

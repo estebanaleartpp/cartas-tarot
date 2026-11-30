@@ -8,8 +8,8 @@ const NAV = [
   ['/#tirada', 'Tirada de tarot'],
   ['/#temas', 'Por tema'],
   ['/#cartas', 'Significado de las cartas'],
-  ['/#baraja', 'Baraja española'],
-  ['/#guias', 'Guías'],
+  ['/tarot-si-o-no', 'Sí o no'],
+  ['/lectura-de-tarot-online', 'Lectura con Jermar'],
 ]
 
 export default function Header() {

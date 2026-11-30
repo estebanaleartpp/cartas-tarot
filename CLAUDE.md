@@ -30,4 +30,5 @@ The site never charges, intermediates or shows prices. Market test: count WhatsA
 
 ## Current status
 - Stage 1 done: home ported from the cartas-tarot.html design (Downloads) with the real WebP decks; free reading (1/3/5 cards, tarot and Spanish deck), Jermar + ChatGPT band, footer with sister site and "Potenciado por".
-- Next: stage 2 copy (home + 4 SEO pages) with Esteban's OK; broker ads on the side rails pending his details.
+- Stage 2 done: 4 pages (lectura-de-tarot-online, tarot-del-amor, tarot-del-trabajo, tarot-si-o-no), Jermar profile, yes/no reading. Copy written locally, checked by `node scripts/check-copy.mjs`.
+- Next: stage 3 legal (aviso legal, RGPD, cookies with consent) + analytics; stage 4 technical SEO. Broker ads live only on tiradadecartas.com.ar.

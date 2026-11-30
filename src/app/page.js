@@ -1,3 +1,4 @@
+import JermarProfile from '@/components/JermarProfile'
 import Faq from '@/components/home/Faq'
 import Guides from '@/components/home/Guides'
 import Hero from '@/components/home/Hero'
@@ -24,6 +25,7 @@ export default function Home() {
       <PromoBand />
       <Topics />
       <Library />
+      <JermarProfile origin="home_perfil" />
       <SpanishBanner />
       <Guides />
       <Faq />

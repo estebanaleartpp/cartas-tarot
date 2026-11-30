@@ -3,8 +3,8 @@ import Icon from '@/components/icons/Icon'
 import { POWERED_BY, SISTER_SITE } from '@/lib/site'
 
 const COLUMNS = [
-  { title: 'Tarot online', links: [['/#tirada', 'Tirada de tarot gratis'], ['/#temas', 'Tarot por tema'], ['/#cartas', 'Significado de las cartas']] },
-  { title: 'Descubre más', links: [['/#baraja', 'Baraja española'], ['/#guias', 'Aprender tarot'], ['/#preguntas', 'Preguntas frecuentes']] },
+  { title: 'Tarot online', links: [['/#tirada', 'Tirada de tarot gratis'], ['/tarot-del-amor', 'Tarot del amor'], ['/tarot-del-trabajo', 'Tarot del trabajo'], ['/tarot-si-o-no', 'Tarot sí o no']] },
+  { title: 'Descubre más', links: [['/lectura-de-tarot-online', 'Lectura de tarot online'], ['/#cartas', 'Significado de las cartas'], ['/#baraja', 'Baraja española'], ['/#guias', 'Aprender tarot']] },
 ]
 
 export default function Footer() {

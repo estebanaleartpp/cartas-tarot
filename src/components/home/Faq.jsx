@@ -6,17 +6,18 @@ export const FAQS = [
   ['¿Se guardan mis preguntas?', 'Esta versión funciona directamente en tu navegador y no envía ni almacena tus preguntas en un servidor. La carta del día guarda únicamente su selección en el almacenamiento local, si está disponible.'],
 ]
 
-export default function Faq() {
+// items: [question, answer] pairs; topic pages pass their own
+export default function Faq({ items = FAQS, subtitle = 'Una lectura es una invitación a pensar, no una respuesta definitiva.' }) {
   return (
     <section className="section faq-section" id="preguntas">
       <div className="wrap faq-layout">
         <div>
           <span className="eyebrow">Antes de comenzar</span>
           <h2>Preguntas frecuentes</h2>
-          <p>Una lectura es una invitación a pensar, no una respuesta definitiva.</p>
+          <p>{subtitle}</p>
         </div>
         <div>
-          {FAQS.map(([question, answer]) => (
+          {items.map(([question, answer]) => (
             <details key={question}>
               <summary>{question}</summary>
               <p>{answer}</p>
