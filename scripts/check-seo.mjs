@@ -1,5 +1,6 @@
 // SEO check on the prerendered output: run `npx next build && node scripts/check-seo.mjs`. Exits 1 on any failure.
 import { readFileSync } from 'node:fs'
+import { LEGAL } from '../src/data/legal.js'
 import { PAGES } from '../src/data/pages.js'
 import { SITE_URL as SITE } from '../src/lib/site.js'
 
@@ -11,9 +12,14 @@ const fail = (where, msg) => errors.push(`${where}: ${msg}`)
 const count = (html, regex) => (html.match(regex) || []).length
 const meta = (html, attr, name) => html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`))?.[1]
 
-const routes = [['/', 'index.html'], ...Object.keys(PAGES).map((slug) => [`/${slug}`, `${slug}.html`])]
+// [path, prerendered file, needs FAQ JSON-LD]; legal pages have no FAQs
+const routes = [
+  ['/', 'index.html', true],
+  ...Object.keys(PAGES).map((slug) => [`/${slug}`, `${slug}.html`, true]),
+  ...Object.keys(LEGAL).map((slug) => [`/${slug}`, `${slug}.html`, false]),
+]
 
-for (const [path, file] of routes) {
+for (const [path, file, needsFaq] of routes) {
   const html = read(file)
   if (count(html, /<h1[\s>]/g) !== 1) fail(path, `${count(html, /<h1[\s>]/g)} <h1> (need 1)`)
   if (!/<title>[^<]{10,60}<\/title>/.test(html)) fail(path, 'title missing or over 60 chars')
@@ -26,7 +32,7 @@ for (const [path, file] of routes) {
   }
   if (meta(html, 'name', 'twitter:card') !== 'summary_large_image') fail(path, 'twitter:card missing')
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-  if (!blocks.length) fail(path, 'no JSON-LD')
+  if (needsFaq && !blocks.length) fail(path, 'no JSON-LD')
   for (const [, json] of blocks) {
     try {
       const types = [JSON.parse(json)].flat().map((item) => item['@type'])

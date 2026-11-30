@@ -34,4 +34,5 @@ The site never charges, intermediates or shows prices. Market test: count WhatsA
 - Stage 2 done: 4 pages (lectura-de-tarot-online, tarot-del-amor, tarot-del-trabajo, tarot-si-o-no), Jermar profile, yes/no reading. Copy written locally, checked by `node scripts/check-copy.mjs`.
 - Stage 4 done: metadata + OG/Twitter (pageMetadata), share image, icons, manifest, sitemap and robots from data, JSON-LD (WebSite, FAQPage, BreadcrumbList, Service). Check: `npx next build && node scripts/check-seo.mjs`.
 - Canonical host: https://cartas-tarot.com (Vercel 301s www to it; no host redirect in the app, it would loop).
-- Next: stage 3 (legal, cookies with consent, analytics) after the first deploy. Broker ads live only on tiradadecartas.com.ar.
+- Stage 3 done: legal pages adapted from tiradadecartas (owner PairProgramming, Argentina, contact form), cookie notice, GTM-KBLWPLDS only after consent, whatsapp_click/cta_click dataLayer events.
+- Pending: SEO Programático snippet and goals (needs the connector). Broker ads live only on tiradadecartas.com.ar.

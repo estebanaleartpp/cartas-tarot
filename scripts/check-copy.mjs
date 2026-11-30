@@ -1,5 +1,6 @@
 // Copy check for cartas-tarot.com: run `node scripts/check-copy.mjs` before committing copy. Exits 1 on any failure.
 import { JERMAR_PROFILE } from '../src/data/jermar.js'
+import { LEGAL } from '../src/data/legal.js'
 import { majors } from '../src/data/cards.js'
 import { PAGES } from '../src/data/pages.js'
 import { YES_NO } from '../src/data/yes-no.js'
@@ -32,7 +33,7 @@ const words = (text) => text.trim().split(/\s+/).length
 const strings = (value, path) =>
   typeof value === 'string' ? [[path, value]] : value && typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => strings(v, `${path}.${k}`)) : []
 
-for (const [path, text] of strings({ PAGES, JERMAR_PROFILE, YES_NO, PAID_NOTICE, CONSENT_COPY }, 'copy')) {
+for (const [path, text] of strings({ PAGES, JERMAR_PROFILE, YES_NO, PAID_NOTICE, CONSENT_COPY, LEGAL }, 'copy')) {
   for (const [name, regex] of RULES) if (regex.test(text)) fail(path, `${name}: "${text.match(regex)[0]}"`)
 }
 

@@ -26,7 +26,7 @@ export default function ConsentBanner() {
   return (
     <div className="consent" role="dialog" aria-label="Preferencias de cookies">
       <p>
-        <strong>{CONSENT_COPY.title}</strong> {CONSENT_COPY.text}
+        <strong>{CONSENT_COPY.title}</strong> {CONSENT_COPY.text} <a href="/politica-de-cookies">Política de cookies</a>
       </p>
       <div className="consent-actions">
         <button type="button" className="btn btn-primary" onClick={() => choose('denied')}>{CONSENT_COPY.reject}</button>

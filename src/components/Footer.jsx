@@ -34,7 +34,12 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} cartas-tarot.com</span>
           <span>Lecturas simbólicas para reflexión y entretenimiento. No sustituyen asesoramiento profesional.</span>
-          <ConsentButton />
+          <nav className="footer-legal" aria-label="Información legal">
+            <a href="/aviso-legal">Aviso legal</a>
+            <a href="/politica-de-privacidad">Privacidad</a>
+            <a href="/politica-de-cookies">Cookies</a>
+            <ConsentButton />
+          </nav>
         </div>
         <p className="footer-powered">
           Potenciado por{' '}

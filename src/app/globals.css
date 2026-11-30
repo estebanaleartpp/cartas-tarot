@@ -245,6 +245,50 @@
   flex: none;
 }
 
+.consent a {
+  color: var(--wine);
+  text-decoration: underline;
+}
+
+.footer .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer .footer-legal a {
+  display: inline;
+  margin: 0;
+  font-size: 11px;
+  color: #b9aabd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: #4b4450;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.legal ul + p {
+  margin-top: 14px;
+}
+
+.legal-contact {
+  margin-top: 34px;
+}
+
+.legal-contact a {
+  color: var(--wine);
+  text-decoration: underline;
+}
+
 .consent-link {
   background: none;
   border: 0;
