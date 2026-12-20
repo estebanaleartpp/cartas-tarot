@@ -1,6 +1,9 @@
 // Copy of the SEO pages, written for cartas-tarot.com (neutral Spanish, tú). Checked by scripts/check-copy.mjs.
 // tool: 'reading' (preset of the free reading), 'yes-no' (one card) or null; profile: show Jermar's block.
-export const PAGES = {
+// The 22 major arcana pages and their hub live in arcanos.js and join PAGES at the end of this file.
+import { ARCANOS } from './arcanos.js'
+
+const TOPICS = {
   'lectura-de-tarot-online': {
     title: 'Lectura de tarot online con Jermar por WhatsApp',
     description: 'Lectura de tarot online con Jermar, tarotista en Rosario: le escribes por WhatsApp, acuerdan el horario y la sesión es por chat o videollamada.',
@@ -173,3 +176,5 @@ export const PAGES = {
     ],
   },
 }
+
+export const PAGES = { ...TOPICS, ...ARCANOS }

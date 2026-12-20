@@ -547,3 +547,37 @@
   .yesno-table { min-height: 340px; }
   .yesno-badge { font-size: 34px; }
 }
+
+/* Major arcana pages: the card beside the hero text */
+.page-hero.with-card .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 48px;
+  align-items: center;
+}
+
+.page-hero-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px #0b061580;
+}
+
+@media (max-width: 740px) {
+  .page-hero.with-card .wrap { grid-template-columns: 1fr; gap: 24px; }
+  .page-hero-card { max-width: 150px; }
+}
+
+/* In-text links (LinkedText) and the hub grid as links */
+.prose p a,
+.page-hero p a,
+.section-head p a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+a.library-item { display: block; text-decoration: none; }
+.modal-link { margin-top: 16px; }

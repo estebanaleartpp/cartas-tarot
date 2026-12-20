@@ -46,6 +46,15 @@ for (const [slug, page] of Object.entries(PAGES)) {
   if (page.tool === 'reading' && !page.reading) fail(slug, 'reading tool without preset')
 }
 
+// Each arcana page answers yes/no the same way as the one-card reading
+const OPENING = { si: 'Sí', no: 'No', quiza: 'Quizá' }
+for (const [slug, page] of Object.entries(PAGES)) {
+  if (page.card == null) continue
+  const section = page.sections.find((x) => x.title.endsWith('como respuesta de sí o no'))
+  const want = OPENING[YES_NO[page.card].answer]
+  if (!section?.paragraphs[0].startsWith(want)) fail(slug, `yes/no section should open with "${want}"`)
+}
+
 // The yes/no page names cards as examples: they must match the YES_NO table
 if (YES_NO.length !== majors.length) fail('YES_NO', `${YES_NO.length} entries for ${majors.length} majors`)
 const answerOf = (name) => YES_NO[majors.findIndex((card) => card.name === name)]?.answer
