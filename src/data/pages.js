@@ -1,10 +1,9 @@
 // Copy of the SEO pages, written for cartas-tarot.com (neutral Spanish, tú). Checked by scripts/check-copy.mjs.
-// updated: date of the last copy change (sitemap lastmod). tool: 'reading' (preset of the free reading), 'yes-no' (one card) or null; profile: show Jermar's block.
+// tool: 'reading' (preset of the free reading), 'yes-no' (one card) or null; profile: show Jermar's block.
 export const PAGES = {
   'lectura-de-tarot-online': {
     title: 'Lectura de tarot online con Jermar por WhatsApp',
     description: 'Lectura de tarot online con Jermar, tarotista en Rosario: le escribes por WhatsApp, acuerdan el horario y la sesión es por chat o videollamada.',
-    updated: '2026-11-30',
     eyebrow: 'Con Jermar, por WhatsApp o videollamada',
     h1: 'Lectura de tarot online',
     intro: [
@@ -48,7 +47,6 @@ export const PAGES = {
   'tarot-del-amor': {
     title: 'Tarot del amor: tirada gratis de tres cartas',
     description: 'Haz una tirada de tarot del amor gratis con tres cartas: pasado, presente y futuro de tu relación. Y si quieres ir más lejos, consulta con Jermar.',
-    updated: '2026-11-30',
     eyebrow: 'Tirada gratis de tres cartas',
     h1: 'Tarot del amor',
     intro: [
@@ -93,7 +91,6 @@ export const PAGES = {
   'tarot-del-trabajo': {
     title: 'Tarot del trabajo: tirada gratis para tu carrera',
     description: 'Tirada de tarot del trabajo gratis: tres cartas para pensar un cambio de empleo, un proyecto o una decisión profesional. Lectura personal con Jermar.',
-    updated: '2026-11-30',
     eyebrow: 'Tirada gratis de tres cartas',
     h1: 'Tarot del trabajo',
     intro: [
@@ -138,7 +135,6 @@ export const PAGES = {
   'tarot-si-o-no': {
     title: 'Tarot sí o no: una carta para tu pregunta',
     description: 'Tarot sí o no gratis: piensa en tu pregunta, saca una carta de los arcanos mayores y descubre si responde sí, no o quizá, y por qué.',
-    updated: '2026-11-30',
     eyebrow: 'Una carta, una respuesta',
     h1: 'Tarot sí o no',
     intro: [

@@ -2,7 +2,6 @@
 // to what this site really does: no accounts, no forms, no payments, Google Analytics only with consent.
 // Spain/EU additions: legal basis, GDPR rights and the AEPD. Checked by scripts/check-copy.mjs.
 export const UPDATED = 'Última actualización: noviembre de 2026'
-export const LEGAL_DATE = '2026-11-30' // sitemap lastmod; change it with UPDATED
 
 export const LEGAL = {
   'aviso-legal': {

@@ -1,6 +1,7 @@
 import ChatGPTButton from '@/components/ChatGPTButton'
 import ConsentButton from '@/components/consent/ConsentButton'
 import Icon from '@/components/icons/Icon'
+import { deployLabel } from '@/lib/deploy'
 import { POWERED_BY, SISTER_SITE } from '@/lib/site'
 
 const COLUMNS = [
@@ -32,7 +33,7 @@ export default function Footer() {
           Más tiradas de tarot y baraja española en <a href={SISTER_SITE.url}>{SISTER_SITE.name}</a>
         </p>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} cartas-tarot.com</span>
+          <span>© {new Date().getFullYear()} cartas-tarot.com · Actualizado el {deployLabel}</span>
           <span>Lecturas simbólicas para reflexión y entretenimiento. No sustituyen asesoramiento profesional.</span>
           <nav className="footer-legal" aria-label="Información legal">
             <a href="/aviso-legal">Aviso legal</a>
