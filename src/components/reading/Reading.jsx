@@ -230,7 +230,7 @@ export default function Reading({
                       aria-label={open ? card.name : `Revelar carta ${position}`}
                       onClick={() => reveal(i)}
                     >
-                      {open ? <CardImage card={card} /> : <CardImage card={DECKS[deck].back} alt="" />}
+                      {open ? <CardImage card={card} /> : <CardImage card={DECKS[deck].back} />}
                     </button>
                     <span className="slot-label">{position}</span>
                     {open && <span className="slot-name">{card.name}</span>}

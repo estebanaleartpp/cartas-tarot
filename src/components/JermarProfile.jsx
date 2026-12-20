@@ -15,7 +15,7 @@ export default function JermarProfile({ origin }) {
         <div className="jermar-art" aria-hidden="true">
           <div className="orbit" />
           {ART.map((card, i) => (
-            <div key={card.id} className={`jermar-card c${i}`}><CardImage card={card} alt="" /></div>
+            <div key={card.id} className={`jermar-card c${i}`}><CardImage card={card} /></div>
           ))}
         </div>
         <div className="jermar-copy">

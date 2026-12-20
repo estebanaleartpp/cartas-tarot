@@ -5,7 +5,7 @@ import { CHATGPT_APP_URL } from '@/lib/site'
 export default function ChatGPTButton({ origin, className = 'btn-outline' }) {
   return (
     <a href={CHATGPT_APP_URL} target="_blank" rel="noopener noreferrer" data-cta={`chatgpt_app_${origin}`} className={`btn ${className}`}>
-      <Image src="/brand/openai-directory-icon-512.png" alt="" width={20} height={20} className="chatgpt-icon" />
+      <Image src="/brand/openai-directory-icon-512.png" alt="ChatGPT" width={20} height={20} className="chatgpt-icon" />
       Usar en ChatGPT
     </a>
   )

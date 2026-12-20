@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { CONSENT_CHANGE, readConsent } from '@/lib/consent'
 import { GTM_ID } from '@/lib/site'
 
-// Google Tag Manager's own snippet (dataLayer, gtag, the gtm.js start event and the container), run only after consent
+// Google Tag Manager's own snippet plus SEO Programático's tracker (dataLayer, gtag, the gtm.js start event and the container), run only after consent
 const loadGtm = () => {
   if (window.__gtmLoaded) return
   window.__gtmLoaded = true
@@ -18,6 +18,12 @@ const loadGtm = () => {
   script.async = true
   script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`
   document.head.appendChild(script)
+  // SEO Programático's tracker, under the same consent; data-site is the domain it is onboarded with
+  const seo = document.createElement('script')
+  seo.defer = true
+  seo.src = 'https://app.seo-programatico.com/an.js'
+  seo.dataset.site = 'cartas-tarot.com'
+  document.head.appendChild(seo)
 }
 
 // On "Rechazar" after having accepted: drop Google's cookies on this host and the bare domain

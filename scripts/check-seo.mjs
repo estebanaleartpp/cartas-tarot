@@ -32,15 +32,20 @@ for (const [path, file, needsFaq] of routes) {
   }
   if (meta(html, 'name', 'twitter:card') !== 'summary_large_image') fail(path, 'twitter:card missing')
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-  if (needsFaq && !blocks.length) fail(path, 'no JSON-LD')
+  if (!blocks.length) fail(path, 'no JSON-LD')
   for (const [, json] of blocks) {
     try {
       const types = [JSON.parse(json)].flat().map((item) => item['@type'])
-      if (!types.includes('FAQPage')) fail(path, `JSON-LD without FAQPage (${types.join(', ')})`)
+      const want = needsFaq ? 'FAQPage' : 'BreadcrumbList'
+      if (!types.includes(want)) fail(path, `JSON-LD without ${want} (${types.join(', ')})`)
     } catch {
       fail(path, 'JSON-LD does not parse')
     }
   }
+  const noAlt = count(html, /<img(?![^>]*\balt="[^"]+")[^>]*>/g)
+  if (noAlt) fail(path, `${noAlt} <img> without alt text`)
+  const description = meta(html, 'name', 'description') || ''
+  if (description.length < 120 || description.length > 160) fail(path, `meta description ${description.length} chars (120-160)`)
 }
 
 const sitemap = read('sitemap.xml.body')
@@ -48,7 +53,11 @@ for (const [path] of routes) {
   const url = path === '/' ? SITE : `${SITE}${path}`
   if (!sitemap.includes(`<loc>${url}</loc>`)) fail('sitemap', `missing ${url}`)
 }
-if (!read('robots.txt.body').includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots', 'no sitemap line')
+// lastmod comes from each page's date in the data; a time of day means it fell back to the build time
+if (/<lastmod>[^<]*T[^<]*<\/lastmod>/.test(sitemap)) fail('sitemap', 'lastmod is the build time, not the page date')
+const robots = read('robots.txt.body')
+if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots', 'no sitemap line')
+if (/^host:/im.test(robots)) fail('robots', 'Host is not a Google directive')
 
 if (errors.length) {
   console.error(errors.join('\n'))

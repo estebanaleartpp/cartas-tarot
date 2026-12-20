@@ -17,7 +17,7 @@ export default function SpanishBanner() {
           </div>
           <div className="spanish-art" aria-hidden="true">
             {ACES.map((card) => (
-              <div key={card.id} className="mini"><CardImage card={card} alt="" /></div>
+              <div key={card.id} className="mini"><CardImage card={card} /></div>
             ))}
           </div>
         </div>
