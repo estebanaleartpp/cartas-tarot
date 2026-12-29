@@ -51,7 +51,7 @@ export default function YesNoReading() {
           <div className="reading-table yesno-table" aria-live="polite">
             <div className={`yesno-card ${shuffling ? 'shuffle' : ''}`}>
               <div className="card-btn">
-                {card ? <CardImage card={card} /> : <CardImage card={TAROT_BACK} alt="" />}
+                {card ? <CardImage card={card} /> : <CardImage card={TAROT_BACK} />}
               </div>
             </div>
             {result ? (

@@ -45,7 +45,7 @@ export const LEGAL = {
 
   'politica-de-privacidad': {
     title: 'Política de privacidad | Cartas Tarot',
-    description: 'Qué datos trata Cartas Tarot, para qué, con qué proveedores y cómo ejercer tus derechos según el RGPD.',
+    description: 'Qué datos personales trata Cartas Tarot, para qué los usa, con qué proveedores, cuánto tiempo los guarda y cómo ejercer tus derechos según el RGPD.',
     h1: 'Política de privacidad',
     sections: [
       {
@@ -109,7 +109,7 @@ export const LEGAL = {
 
   'politica-de-cookies': {
     title: 'Política de cookies | Cartas Tarot',
-    description: 'Qué guarda Cartas Tarot en tu navegador, qué cookies usa Google Analytics si aceptas y cómo cambiar tu decisión.',
+    description: 'Qué guarda Cartas Tarot en tu navegador, qué cookies usa Google Analytics solo si las aceptas y cómo cambiar o retirar tu decisión cuando quieras.',
     h1: 'Política de cookies',
     sections: [
       {

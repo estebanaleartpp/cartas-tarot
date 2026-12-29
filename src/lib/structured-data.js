@@ -1,3 +1,4 @@
+import { DEPLOY_DATE } from '@/lib/deploy'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 
 // schema.org builders for the JSON-LD of each page. No prices or ratings: the site publishes neither.
@@ -9,11 +10,13 @@ export const website = () => ({
   name: SITE_NAME,
   url: SITE_URL,
   inLanguage: 'es',
+  dateModified: DEPLOY_DATE,
 })
 
 export const faqPage = (faqs) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  dateModified: DEPLOY_DATE,
   mainEntity: faqs.map(([question, answer]) => ({
     '@type': 'Question',
     name: question,

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import CardImage from '@/components/CardImage'
 
-// Native <dialog>: focus trap, Esc and focus restore come from the browser. item = { title, eyebrow, text, card? }
+// Native <dialog>: focus trap, Esc and focus restore come from the browser. item = { title, eyebrow, text, card?, href? }
 export default function InfoDialog({ item, onClose }) {
   const ref = useRef(null)
 
@@ -25,6 +25,7 @@ export default function InfoDialog({ item, onClose }) {
       <span className="eyebrow">{item?.eyebrow}</span>
       <h2>{item?.title}</h2>
       <p>{item?.text}</p>
+      {item?.href && <a className="btn btn-outline modal-link" href={item.href}>Leer su significado completo →</a>}
     </dialog>
   )
 }

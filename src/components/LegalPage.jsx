@@ -1,5 +1,7 @@
+import JsonLd from '@/components/JsonLd'
 import { LEGAL, UPDATED } from '@/data/legal'
 import { pageMetadata } from '@/lib/metadata'
+import { breadcrumb } from '@/lib/structured-data'
 
 const CONTACT_URL = 'https://www.pairprogramming.com.ar'
 
@@ -8,14 +10,15 @@ export const legalRoute = (slug) => {
   const doc = LEGAL[slug]
   return {
     metadata: pageMetadata({ title: doc.title, description: doc.description, path: `/${slug}` }),
-    Page: () => <LegalPage doc={doc} />,
+    Page: () => <LegalPage doc={doc} slug={slug} />,
   }
 }
 
 // Shared layout of the three legal pages: same hero and prose as the topic pages
-export default function LegalPage({ doc }) {
+export default function LegalPage({ doc, slug }) {
   return (
     <main>
+      <JsonLd data={breadcrumb([['Inicio', '/'], [doc.h1, `/${slug}`]])} />
       <section className="page-hero">
         <div className="wrap">
           <nav className="breadcrumb" aria-label="Ruta de navegación">
