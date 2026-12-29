@@ -1,7 +1,8 @@
 // Copy of the SEO pages, written for cartas-tarot.com (neutral Spanish, tú). Checked by scripts/check-copy.mjs.
 // tool: 'reading' (preset of the free reading), 'yes-no' (one card) or null; profile: show Jermar's block.
-// The 22 major arcana pages and their hub live in arcanos.js and join PAGES at the end of this file.
+// The major arcana pages (arcanos.js) and the minor ones (menores.js), each with its hub, join PAGES at the end of this file.
 import { ARCANOS } from './arcanos.js'
+import { MENORES } from './menores.js'
 
 const TOPICS = {
   'lectura-de-tarot-online': {
@@ -177,4 +178,4 @@ const TOPICS = {
   },
 }
 
-export const PAGES = { ...TOPICS, ...ARCANOS }
+export const PAGES = { ...TOPICS, ...ARCANOS, ...MENORES }

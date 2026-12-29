@@ -8,7 +8,7 @@ import PromoBand from '@/components/home/PromoBand'
 import Reading from '@/components/reading/Reading'
 import YesNoReading from '@/components/reading/YesNoReading'
 import { slugOf } from '@/data/arcanos'
-import { majors, roman } from '@/data/cards'
+import { majors, minors, roman } from '@/data/cards'
 import { PAGES } from '@/data/pages'
 import { pageMetadata } from '@/lib/metadata'
 import { breadcrumb, faqPage, jermarService } from '@/lib/structured-data'
@@ -25,8 +25,11 @@ export async function generateMetadata({ params }) {
   return pageMetadata({ title: page.title, description: page.description, path: `/${slug}` })
 }
 
-const structuredData = (slug, page) => [
-  breadcrumb([['Inicio', '/'], [page.h1, `/${slug}`]]),
+// Card pages hang from their hub: Inicio / Arcanos menores / As de Copas en el tarot
+const parentOf = (card) => (card ? (card.type === 'Arcanos mayores' ? ['Arcanos mayores', '/arcanos-mayores'] : ['Arcanos menores', '/arcanos-menores']) : null)
+
+const structuredData = (slug, page, parent) => [
+  breadcrumb([['Inicio', '/'], ...(parent ? [parent] : []), [page.h1, `/${slug}`]]),
   faqPage(page.faqs),
   ...(page.profile ? [jermarService(`/${slug}`)] : []),
 ]
@@ -37,17 +40,18 @@ function Tool({ page }) {
   return null
 }
 
-// The hub's 22 cards, each a link to its page
-function MajorsGrid() {
+// A hub's cards (the 22 majors or the 56 minors), each a link to its page. Minors share their suit's keywords, so
+// those go in the small line instead of under the name.
+function CardGrid({ cards }) {
   return (
     <section className="section">
       <div className="wrap library">
-        {majors.map((card) => (
+        {cards.map((card) => (
           <a key={card.id} href={`/${slugOf(card.name)}`} className="library-item">
             <span className="art"><CardImage card={card} /></span>
-            <small>Arcano {roman(card.number)}</small>
+            <small>{card.type === 'Arcanos mayores' ? `Arcano ${roman(card.number)}` : card.keywords}</small>
             <strong>{card.name}</strong>
-            <span className="keywords">{card.keywords}</span>
+            {card.type === 'Arcanos mayores' && <span className="keywords">{card.keywords}</span>}
           </a>
         ))}
       </div>
@@ -59,19 +63,22 @@ export default async function TopicPage({ params }) {
   const { slug } = await params
   const page = PAGES[slug]
   if (!page) notFound()
-  const card = page.card == null ? null : majors[page.card]
+  const card = page.card != null ? majors[page.card] : (minors.find((c) => c.id === page.minor) ?? null)
+  const parent = parentOf(card)
   const seen = new Set() // each in-text link once per page
   const linked = (text) => <LinkedText text={text} seen={seen} self={`/${slug}`} />
   const mention = sisterMention(slug, card)
 
   return (
     <main>
-      <JsonLd data={structuredData(slug, page)} />
+      <JsonLd data={structuredData(slug, page, parent)} />
       <section className={card ? 'page-hero with-card' : 'page-hero'}>
         <div className="wrap">
           <div>
           <nav className="breadcrumb" aria-label="Ruta de navegación">
-            <a href="/">Inicio</a> <span aria-hidden="true">/</span> <span>{page.h1}</span>
+            <a href="/">Inicio</a> <span aria-hidden="true">/</span>{' '}
+            {parent && <><a href={parent[1]}>{parent[0]}</a> <span aria-hidden="true">/</span>{' '}</>}
+            <span>{page.h1}</span>
           </nav>
           <span className="eyebrow">{page.eyebrow}</span>
           <h1>{page.h1}</h1>
@@ -80,7 +87,7 @@ export default async function TopicPage({ params }) {
           {card && <figure className="page-hero-card"><CardImage card={card} priority /></figure>}
         </div>
       </section>
-      {page.grid && <MajorsGrid />}
+      {page.grid && <CardGrid cards={page.grid === 'minors' ? minors : majors} />}
       <Tool page={page} />
       {page.profile && <JermarProfile origin={`page_${slug.replaceAll('-', '_')}`} />}
       <article className="section page-body">

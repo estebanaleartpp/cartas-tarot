@@ -16,7 +16,7 @@ export default function Library() {
   const [item, setItem] = useState(null)
 
   const toggle = (next) => setMode(mode === next ? 'featured' : next)
-  const open = (card) => setItem({ title: card.name, eyebrow: card.type, text: `${card.keywords}\n\n${card.meaning}`, card, href: card.type === 'Arcanos mayores' ? `/${slugOf(card.name)}` : null })
+  const open = (card) => setItem({ title: card.name, eyebrow: card.type, text: `${card.keywords}\n\n${card.meaning}`, card, href: `/${slugOf(card.name)}` })
 
   return (
     <section className="section" id="cartas">
@@ -25,7 +25,7 @@ export default function Library() {
           <div>
             <span className="eyebrow">La biblioteca del tarot</span>
             <h2>Conoce el significado de las cartas</h2>
-            <p>Los <a href="/arcanos-mayores">arcanos mayores</a> cuentan una historia de transformación. Descubre sus símbolos y los mensajes que representan.</p>
+            <p>Los <a href="/arcanos-mayores">arcanos mayores</a> cuentan una historia de transformación y los <a href="/arcanos-menores">arcanos menores</a>, la vida de cada día. Descubre sus símbolos y los mensajes que representan.</p>
           </div>
           <button type="button" className="btn btn-outline" onClick={() => toggle('major')}>
             {mode === 'major' ? 'Ver selección destacada ↑' : 'Ver los 22 arcanos →'}

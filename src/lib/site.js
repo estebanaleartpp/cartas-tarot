@@ -27,19 +27,23 @@ export const SISTER_SITE = {
 // One short in-text mention of the sister site per page, deep-linking to its matching page (Esteban 2026-12-29:
 // "mini menciones"). Clean URLs, no UTM: the referrer already says where the visit came from.
 const TDC = 'https://tiradadecartas.com.ar'
-const TDC_ARCANA = { 'El Hierofante': 'el-papa', 'Los Enamorados': 'los-amantes' } // names that differ there
+const TDC_ARCANA = { 'El Hierofante': 'el-papa', 'Los Enamorados': 'los-amantes', 'Seis de Bastos': 'seis-of-bastos' } // names that differ there
 const TDC_TOPICS = {
   'lectura-de-tarot-online': ['/', 'tiradas de tarot gratis para cada ciudad'],
   'tarot-del-amor': ['/tirada-de-tarot/amor', 'una tirada de tarot del amor'],
   'tarot-del-trabajo': ['/tirada-de-tarot/trabajo', 'una tirada de tarot del trabajo'],
   'tarot-si-o-no': ['/tirada-tres-cartas', 'la tirada de tres cartas'],
   'arcanos-mayores': ['/significados', 'el significado de las 78 cartas y de la baraja española'],
+  'arcanos-menores': ['/significados', 'el significado de las 78 cartas y de la baraja española'],
 }
-const tdcSlug = (name) => TDC_ARCANA[name] || name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll(' ', '-')
+const tdcSlug = (name) => TDC_ARCANA[name] || name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll(' ', '-').replace(/^caballo-/, 'caballero-')
 
-/** { href, label } for a page's sister-site mention, or null. card: the major arcana the page is about, if any. */
+/** { href, label } for a page's sister-site mention, or null. card: the arcana the page is about, if any. */
 export const sisterMention = (slug, card) => {
-  if (card) return { href: `${TDC}/arcano/${tdcSlug(card.name)}`, label: `${card.name} con lecturas para cada ciudad` }
+  if (card) {
+    const route = card.type === 'Arcanos mayores' ? 'arcano' : 'carta-tarot'
+    return { href: `${TDC}/${route}/${tdcSlug(card.name)}`, label: `${card.name} con lecturas para cada ciudad` }
+  }
   const topic = TDC_TOPICS[slug]
   return topic ? { href: `${TDC}${topic[0]}`, label: topic[1] } : null
 }

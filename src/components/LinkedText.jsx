@@ -1,11 +1,13 @@
 import { slugOf } from '@/data/arcanos'
-import { majors } from '@/data/cards'
+import { majors, minors } from '@/data/cards'
 
-// In-text internal links: the first mention of a major arcana ("La Luna", "la Luna") or a topic page in body copy links
+// In-text internal links: the first mention of an arcana ("La Luna", "la Luna", "Tres de Copas") or a topic page in body copy links
 // to its page, once per page (seen) and at most two per paragraph. The links come out of the prose, never from lists.
 const TARGETS = new Map([
   ...majors.flatMap(({ name }) => [[name, `/${slugOf(name)}`], [name.replace(/^(El|La|Los) /, (a) => a.toLowerCase()), `/${slugOf(name)}`]]),
+  ...minors.map(({ name }) => [name, `/${slugOf(name)}`]),
   ['arcanos mayores', '/arcanos-mayores'],
+  ['arcanos menores', '/arcanos-menores'],
   ['tarot sí o no', '/tarot-si-o-no'],
   ['tarot del amor', '/tarot-del-amor'],
   ['tarot del trabajo', '/tarot-del-trabajo'],

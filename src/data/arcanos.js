@@ -757,7 +757,7 @@ const HUB = {
       'Muchas tradiciones leen los arcanos mayores como un relato. El Loco parte con lo justo y encuentra a El Mago, que le enseña a usar sus recursos, y a La Sacerdotisa, que le muestra el valor del silencio. Después vienen las figuras del mundo exterior, el amor y la voluntad, hasta llegar a la pausa de El Ermitaño.',
       'La segunda mitad del viaje es más interior: la entrega de El Colgado, el cierre de La Muerte, la sacudida de La Torre y la esperanza de La Estrella. El camino termina en El Mundo, cuando el ciclo se completa y todo lo vivido encuentra su lugar.'),
     s('Arcanos mayores y arcanos menores',
-      'El tarot completo tiene setenta y ocho cartas: veintidós arcanos mayores y cincuenta y seis menores, repartidos en cuatro palos. Los menores hablan de situaciones cotidianas; los mayores, de lecciones profundas. Por eso, cuando en una tirada predominan los arcanos mayores, la situación suele ser importante.'),
+      'El tarot completo tiene setenta y ocho cartas: veintidós arcanos mayores y cincuenta y seis arcanos menores, repartidos en cuatro palos. Los menores hablan de situaciones cotidianas; los mayores, de lecciones profundas. Por eso, cuando en una tirada predominan los arcanos mayores, la situación suele ser importante.'),
     s('Cómo usar los arcanos mayores en una tirada',
       'Para preguntas concretas, una sola carta ya da mucho que pensar, como en el tarot sí o no. Para mirar una situación con más contexto, una tirada de tres cartas permite leer pasado, presente y futuro. Y si la pregunta toca el corazón, el tarot del amor ofrece una lectura pensada para eso.'),
     s('Una lectura personal',
