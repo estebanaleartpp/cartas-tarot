@@ -12,6 +12,7 @@ import { majors, roman } from '@/data/cards'
 import { PAGES } from '@/data/pages'
 import { pageMetadata } from '@/lib/metadata'
 import { breadcrumb, faqPage, jermarService } from '@/lib/structured-data'
+import { sisterMention } from '@/lib/site'
 
 export const dynamicParams = false
 
@@ -61,6 +62,7 @@ export default async function TopicPage({ params }) {
   const card = page.card == null ? null : majors[page.card]
   const seen = new Set() // each in-text link once per page
   const linked = (text) => <LinkedText text={text} seen={seen} self={`/${slug}`} />
+  const mention = sisterMention(slug, card)
 
   return (
     <main>
@@ -90,6 +92,11 @@ export default async function TopicPage({ params }) {
                 {section.paragraphs.map((text) => <p key={text}>{linked(text)}</p>)}
               </section>
             ))}
+            {mention && (
+              <p className="sister-note">
+                Si lees desde Latinoamérica, en tiradadecartas.com.ar, nuestro sitio hermano, tienes <a href={mention.href}>{mention.label}</a>.
+              </p>
+            )}
           </div>
         </div>
       </article>

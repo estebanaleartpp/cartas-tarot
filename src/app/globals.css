@@ -366,6 +366,12 @@
   margin-top: 14px;
 }
 
+.prose .sister-note {
+  margin-top: 26px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 /* Jermar: a darker, quieter band with her cards */
 .jermar {
   background: radial-gradient(ellipse at 20% 40%, #4c334f 0%, #30223e 35%, #1b1424 80%);
