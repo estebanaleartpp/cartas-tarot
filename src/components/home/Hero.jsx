@@ -7,8 +7,8 @@ export default function Hero() {
     <section className="hero">
       <div className="wrap hero-inner">
         <div className="hero-copy">
-          <span className="eyebrow">Tarot online · Gratis y sin registro</span>
-          <h1>Las cartas,<br />una nueva <em>mirada.</em></h1>
+          {/* The eyebrow lives inside the h1 so the heading names the main search ("tarot online gratis") without changing the design. */}
+          <h1><span className="eyebrow">Tarot online gratis · Sin registro</span>Las cartas,<br />una nueva <em>mirada.</em></h1>
           <p>Explora lo que sientes, lo que te preocupa y los caminos que tienes por delante. Elige una tirada de tarot y encuentra un espacio para reflexionar.</p>
           <div className="hero-actions">
             <a className="btn btn-gold" href="#tirada">Hacer mi tirada de tarot <span aria-hidden="true">→</span></a>
